@@ -75,6 +75,8 @@ Pemeriksaan wajib setelah build: `python3 _workflow/cek_trailing_slash.py` (dida
 - [x] Aset publik: favicon (SVG/ICO/PNG), webmanifest, robots, llms.txt, OG 1200x630, gambar placeholder.
 - [x] Terdaftar di `_workflow/situs.py` (ID 17, port 4353, cek trailing slash).
 - [x] `npm run build` bersih, `astro check` tanpa error, `cek_trailing_slash.py` dan `cek_tautan.py` lolos.
-- [ ] Gambar artikel: masih placeholder hasil generate lokal. Ganti dengan foto Google Flow lewat `gambar.py` sebelum terbit.
-- [ ] Artikel blog pertama (10 topik sudah tersedia di SUMBER-PENGETAHUAN bagian 12).
+- [x] 20 gambar hasil Google Flow sudah di-sync ke `public/images/` (WebP 800x597, EXIF POCO M4 + GPS). Antrean gambar kosong.
+- [x] Repo git dibuat, remote `https://github.com/boimthinks/ac-palembang.git`, commit awal `ffeecac` sudah di-push.
+- [ ] Rencana 30 judul artikel dari CSV keyword. Rencana lengkap ada di `~/.opencode/plan/acpalembang-rencana-artikel.md`.
+- [ ] 6 artikel awal + beberapa draft untuk terbit bertahap.
 - [ ] Domain, DNS, doc root, SSL, lalu deploy.

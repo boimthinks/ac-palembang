@@ -78,5 +78,5 @@ Pemeriksaan wajib setelah build: `python3 _workflow/cek_trailing_slash.py` (dida
 - [x] 20 gambar hasil Google Flow sudah di-sync ke `public/images/` (WebP 800x597, EXIF POCO M4 + GPS). Antrean gambar kosong.
 - [x] Repo git dibuat, remote `https://github.com/boimthinks/ac-palembang.git`, commit awal `ffeecac` sudah di-push.
 - [ ] Rencana 30 judul artikel dari CSV keyword. Rencana lengkap ada di `~/.opencode/plan/acpalembang-rencana-artikel.md`.
-- [ ] 6 artikel awal + beberapa draft untuk terbit bertahap.
+- [ ] 6 artikel awal langsung terbit (`draft: false`) + 6 draft tambahan (`draft: true`). Merek boleh disebut, AC mobil tidak dibahas.
 - [ ] Domain, DNS, doc root, SSL, lalu deploy.

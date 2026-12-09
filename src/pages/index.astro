@@ -1,0 +1,499 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreeHero from '../components/ThreeHero.astro';
+import StatsStrip from '../components/StatsStrip.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import AreaCard from '../components/AreaCard.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { AREAS, SERVICES, SITE } from '../config/site';
+import { faqSchema } from '../lib/schema';
+import { HREF, articleHref } from '../lib/links';
+
+const faqs = [
+  {
+    q: 'Berapa biaya cuci AC di Palembang?',
+    a: 'Untuk unit 0,5 sampai 1 PK umumnya Rp 60.000 sampai Rp 85.000 per unit, sedangkan 1,5 sampai 2 PK sekitar Rp 90.000 sampai Rp 125.000. Harga akhir dikonfirmasi setelah jumlah unit dan kondisinya jelas.',
+  },
+  {
+    q: 'Apakah teknisi datang ke rumah atau harus bawa unit ke tempat service?',
+    a: 'Teknisi datang ke lokasi Anda. Semua pekerjaan cuci, service, isi freon, dan bongkar pasang dikerjakan di rumah, ruko, atau kantor, kecuali unit yang memang harus dibongkar untuk perbaikan berat.',
+  },
+  {
+    q: 'Kapan AC perlu diisi freon?',
+    a: 'Freon hanya perlu ditambah bila tekanannya benar-benar kurang, biasanya karena ada kebocoran. Kalau AC tidak dingin padahal tekanan normal, penyebabnya sering kotoran, kapasitor, atau kompresor, bukan freon.',
+  },
+  {
+    q: 'Berapa lama garansi pengerjaan?',
+    a: 'Pekerjaan dilindungi garansi 30 hari. Bila masalah yang sama muncul kembali karena pengerjaan kami, teknisi datang lagi tanpa biaya jasa.',
+  },
+  {
+    q: 'Apakah melayani semua merek AC?',
+    a: 'Ya. Kami melayani Daikin, Sanken, Panasonic, Sharp, LG, Samsung, Gree, Aqua, Midea, dan merek lain, termasuk unit inverter maupun non inverter.',
+  },
+];
+
+const galeri = (await getCollection('portfolio'))
+  .filter((item) => item.data.featured)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+  .slice(0, 3);
+
+const articles = (await getCollection('blog'))
+  .filter((item) => !item.data.draft)
+  .sort((a, b) => Number(b.data.pubDate ?? 0) - Number(a.data.pubDate ?? 0))
+  .slice(0, 3);
+
+const title = 'Service AC Palembang: Cuci, Service & Pasang Panggilan';
+const description =
+  'Jasa service AC Palembang, cuci AC, bongkar pasang, dan isi freon. Teknisi datang ke rumah, ruko, dan kantor dengan harga disepakati sebelum kerja.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={[
+    'service ac palembang',
+    'jasa service ac palembang',
+    'cuci ac palembang',
+    'tukang ac palembang',
+    'service ac panggilan palembang',
+  ]}
+  image="/images/og/og-home-ac-palembang.webp"
+  includeWebsiteSchema
+  jsonLd={[faqSchema(faqs)]}
+>
+  <ThreeHero />
+  <StatsStrip />
+
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Layanan kami</p>
+        <h2 class="section-title">Lima pekerjaan AC yang paling sering diminta</h2>
+        <p class="lead">
+          Mulai dari cuci rutin sampai perbaikan unit yang sudah tidak dingin.
+          Pilih layanan yang sesuai keluhan, atau ceritakan langsung lewat
+          WhatsApp bila belum yakin.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          SERVICES.map((service, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+              <ServiceCard
+                slug={service.slug}
+                title={service.title}
+                desc={service.desc}
+                icon={service.icon}
+                image={`/images/layanan/${service.slug}.webp`}
+                imageAlt={`${service.title} di rumah dan ruko Palembang`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface value-section">
+    <div class="container value-grid">
+      <div class="value-copy" data-reveal>
+        <p class="eyebrow">Kenapa memilih kami</p>
+        <h2 class="section-title">Pekerjaan tuntas, harga jelas dari awal</h2>
+        <p class="lead">
+          Banyak keluhan pelanggan berawal dari hal sederhana: harga berubah
+          setelah teknisi datang, indoor dicuci tetapi outdoor dibiarkan kotor,
+          atau freon ditambah tanpa izin. Kami bekerja dengan urutan yang bisa
+          Anda cek sendiri.
+        </p>
+        <ul class="value-list">
+          <li>
+            <span class="value-icon"><Icon name="drop" size={19} /></span>
+            <span>
+              <strong>Cuci sampai outdoor</strong>
+              <small>Kondensor dibersihkan agar pembuangan panas kembali normal, bukan hanya indoor disemprot.</small>
+            </span>
+          </li>
+          <li>
+            <span class="value-icon"><Icon name="wallet" size={19} /></span>
+            <span>
+              <strong>Harga disepakati sebelum kerja</strong>
+              <small>Anda tahu angka dan cakupannya sebelum teknisi mulai membuka unit.</small>
+            </span>
+          </li>
+          <li>
+            <span class="value-icon"><Icon name="camera" size={19} /></span>
+            <span>
+              <strong>Laporan foto sebelum dan sesudah</strong>
+              <small>Kondisi unit terdokumentasi, termasuk bagian yang tersembunyi di balik plafon.</small>
+            </span>
+          </li>
+          <li>
+            <span class="value-icon"><Icon name="shield" size={19} /></span>
+            <span>
+              <strong>Garansi pengerjaan 30 hari</strong>
+              <small>Kalau masalah yang sama muncul lagi karena pengerjaan kami, teknisi datang tanpa biaya jasa.</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="value-panel" data-reveal style="--reveal-delay: 90ms">
+        <p class="value-panel-title">Siap-siap sebelum teknisi datang</p>
+        <ol class="prep-list">
+          <li>
+            <strong>Catat jumlah unit</strong>
+            <span>Termasuk unit yang jarang dipakai, karena sering jadi sumber masalah.</span>
+          </li>
+          <li>
+            <strong>Siapkan akses ke outdoor</strong>
+            <span>Pastikan balkon, atap, atau jalur ke unit luar bisa dijangkau.</span>
+          </li>
+          <li>
+            <strong>Sebut keluhan dengan jelas</strong>
+            <span>Misal: kurang dingin, menetes, berisik, atau keluar kode error.</span>
+          </li>
+          <li>
+            <strong>Pilih waktu yang tidak ramai</strong>
+            <span>Untuk ruko dan kantor, layanan bisa dijadwalkan di luar jam usaha.</span>
+          </li>
+        </ol>
+        <a class="btn btn-primary value-panel-cta" href={SITE.whatsappHref} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Tanya Admin
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="area">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Area layanan</p>
+        <h2 class="section-title">Melayani seluruh Kota Palembang</h2>
+        <p class="lead">
+          Sembilan area di bawah ini paling sering kami layani. Untuk area lain
+          di Kota Palembang, tetap bisa dipesan dengan konfirmasi jadwal.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          AREAS.map((area, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 50}ms`}>
+              <AreaCard
+                slug={area.slug}
+                title={area.title}
+                desc={area.desc}
+                icon={area.icon}
+                image={`/images/area/${area.slug}.webp`}
+                imageAlt={`Layanan AC di ${area.title}, Palembang`}
+              />
+            </div>
+          ))
+        }
+      </div>
+      <p class="area-note" data-reveal>
+        <Icon name="pin" size={16} />
+        Di luar Kota Palembang (Banyuasin, Ogan Ilir, Prabumulih) dilayani setelah konfirmasi dan penyesuaian biaya.
+      </p>
+    </div>
+  </section>
+
+  {
+    galeri.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Dokumentasi</p>
+            <h2 class="section-title">Contoh lingkup pekerjaan yang kami tangani</h2>
+            <p class="lead">
+              Foto dan keterangan diambil dari pekerjaan nyata di Palembang.
+              Identitas pelanggan tidak ditampilkan.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            {galeri.map((item, index) => (
+              <figure class="galeri-mini" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <img
+                  src={item.data.image}
+                  alt={item.data.imageAlt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <strong>{item.data.title}</strong>
+                  <span>{item.data.unit || item.data.description}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="btn-row galeri-actions" data-reveal>
+            <a class="btn btn-ghost" href={HREF.galeri}>
+              Lihat Semua Galeri
+              <Icon name="arrow" size={17} />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ProcessTimeline
+    heading="Alur pemesanan dari chat sampai uji fungsi"
+    eyebrow="Alur kerja"
+    intro="Anda selalu tahu pekerjaan apa yang sedang dikerjakan dan berapa biayanya. Tidak ada biaya tambahan tanpa persetujuan."
+  />
+
+  {
+    articles.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Blog</p>
+            <h2 class="section-title">Catatan teknisi dari lapangan</h2>
+            <p class="lead">
+              Penjelasan soal biaya, tanda kerusakan, dan kebiasaan perawatan
+              yang benar.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            {articles.map((article, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <a class="blog-mini" href={articleHref(article.id)}>
+                  <img
+                    src={article.data.heroImage}
+                    alt={article.data.heroAlt}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{article.data.title}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <FAQ
+    items={faqs}
+    heading="Pertanyaan yang paling sering ditanyakan"
+    eyebrow="FAQ"
+    intro="Kalau pertanyaan Anda belum terjawab, kirim pesan WhatsApp. Admin biasanya membalas cepat pada jam layanan."
+  />
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .value-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .value-list {
+    display: grid;
+    gap: 1.1rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .value-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin: 0;
+  }
+
+  .value-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--c-sky-soft);
+    color: var(--c-primary);
+  }
+
+  .value-list strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--c-ink);
+  }
+
+  .value-list small {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--c-muted);
+  }
+
+  .value-panel {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    padding: 1.5rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .value-panel-title {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .prep-list {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 1.3rem;
+    padding-left: 1.2rem;
+    font-size: 0.87rem;
+  }
+
+  .prep-list li {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .prep-list li::marker {
+    color: var(--c-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .prep-list strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--c-ink);
+  }
+
+  .prep-list span {
+    color: var(--c-muted);
+  }
+
+  .value-panel-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .area-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--c-muted);
+  }
+
+  .area-note :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--c-primary);
+  }
+
+  .galeri-mini {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .galeri-mini img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .galeri-mini figcaption {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem 1rem;
+  }
+
+  .galeri-mini strong {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--c-ink);
+  }
+
+  .galeri-mini span {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--c-muted);
+  }
+
+  .galeri-actions {
+    margin-top: 1.75rem;
+  }
+
+  .blog-mini {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    color: var(--c-ink);
+  }
+
+  .blog-mini img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .blog-mini span {
+    display: block;
+    padding: 0.9rem 1rem 1.05rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .blog-mini:hover span {
+    color: var(--c-primary);
+  }
+
+  @media (max-width: 900px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .value-panel {
+      position: static;
+    }
+  }
+</style>

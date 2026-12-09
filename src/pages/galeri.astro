@@ -1,0 +1,220 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, SITE } from '../config/site';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const items = (await getCollection('portfolio')).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
+
+const filters = [
+  { slug: 'semua', title: 'Semua pekerjaan' },
+  ...SERVICES.map((s) => ({ slug: s.slug, title: s.title })),
+];
+
+const title = 'Galeri Pekerjaan AC Palembang: Cuci, Service & Pasang';
+const description =
+  'Dokumentasi lingkup pekerjaan cuci AC, service, bongkar pasang, dan isi freon di rumah, ruko, dan kantor Palembang. Tanpa menampilkan identitas pelanggan.';
+
+const schema = [
+  webPageSchema({ name: title, description, url: `${SITE.url}/galeri/` }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Galeri', url: `${SITE.url}/galeri/` },
+  ]),
+];
+---
+
+<PageLayout
+  title={title}
+  h1="Galeri Lingkup Pekerjaan di Palembang"
+  description={description}
+  eyebrow="Galeri"
+  lead="Kumpulan ringkasan pekerjaan yang biasa kami tangani. Setiap unit berbeda kondisi, jadi cakupan dan harga final selalu menyesuaikan hasil pemeriksaan di lokasi."
+  breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Galeri' }]}
+  image="/images/og/og-galeri-ac-palembang.webp"
+  jsonLd={schema}
+>
+  <section class="section">
+    <div class="container">
+      {
+        items.length > 0 ? (
+          <>
+            <div class="galeri-filters" data-galeri-filters>
+              {filters.map((filter) => (
+                <button
+                  type="button"
+                  class:list={['galeri-filter', { 'is-active': filter.slug === 'semua' }]}
+                  data-filter={filter.slug}
+                >
+                  {filter.title}
+                </button>
+              ))}
+            </div>
+
+            <div class="galeri-grid" data-galeri-grid>
+              {items.map((item) => (
+                <div
+                  class="galeri-item"
+                  data-service={item.data.service}
+                  data-area={item.data.area}
+                >
+                  <PortfolioCard item={item} />
+                </div>
+              ))}
+            </div>
+
+            <p class="galeri-empty" data-galeri-empty hidden>
+              Belum ada pekerjaan pada kategori ini.
+            </p>
+          </>
+        ) : (
+          <div class="galeri-empty-card">
+            <span class="galeri-empty-icon"><Icon name="camera" size={30} /></span>
+            <h2>Dokumentasi sedang disiapkan</h2>
+            <p>
+              Foto pekerjaan akan ditambahkan setelah proses penyuntingan selesai.
+              Sementara itu, Anda bisa bertanya langsung soal cakupan pekerjaan
+              yang Anda butuhkan.
+            </p>
+            <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={18} />
+              Tanya Cakupan Pekerjaan
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+  const initGaleri = () => {
+    const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = document.querySelectorAll<HTMLElement>('.galeri-item');
+    const empty = document.querySelector<HTMLElement>('[data-galeri-empty]');
+    if (filters.length === 0 || items.length === 0) return;
+
+    const apply = (slug: string) => {
+      let shown = 0;
+      items.forEach((item) => {
+        const match = slug === 'semua' || item.dataset.service === slug;
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+      filters.forEach((button) => {
+        button.classList.toggle('is-active', button.dataset.filter === slug);
+      });
+    };
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => apply(button.dataset.filter ?? 'semua'));
+    });
+  };
+
+  initGaleri();
+  document.addEventListener('astro:page-load', initGaleri);
+</script>
+
+<style>
+  .galeri-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .galeri-filter {
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--c-ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .galeri-filter:hover {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+
+  .galeri-filter.is-active {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+    color: #fff;
+  }
+
+  .galeri-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.6rem);
+  }
+
+  .galeri-item[hidden] {
+    display: none;
+  }
+
+  .galeri-empty {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    color: var(--c-muted);
+  }
+
+  .galeri-empty-card {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+
+  .galeri-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .galeri-empty-card h2 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+  }
+
+  .galeri-empty-card p {
+    max-width: 58ch;
+    margin: 0 auto 1.5rem;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 960px) {
+    .galeri-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .galeri-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

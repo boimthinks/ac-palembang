@@ -1,0 +1,13 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('services');
+const service = services.find((item) => item.id === 'isi-freon-ac');
+
+if (!service) {
+  throw new Error('Konten layanan isi-freon-ac belum ada di src/content/services');
+}
+---
+
+<ServiceLayout service={service} />

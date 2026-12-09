@@ -1,0 +1,87 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<a href="/" class:list={['logo', { 'logo--compact': compact }]} aria-label="AC Palembang, kembali ke beranda">
+  <span class="logo-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg-acp)" />
+      <rect x="8" y="12.5" width="24" height="10" rx="2.6" stroke="#fff" stroke-width="1.9" />
+      <path d="M11 19h13" stroke="#bae6fd" stroke-width="1.9" stroke-linecap="round" />
+      <path d="M13.5 27.5c1.6-1 2.4-2.2 2.4-3.6M19.8 27.5c1.6-1 2.4-2.2 2.4-3.6M26.1 27.5c1.6-1 2.4-2.2 2.4-3.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="lg-acp" x1="0" y1="0" x2="40" y2="40">
+          <stop offset="0" stop-color="#0e7490" />
+          <stop offset="1" stop-color="#38bdf8" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </span>
+  <span class="logo-text">
+    <span class="logo-top">Jasa AC</span>
+    <span class="logo-bottom">Palembang</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--c-ink);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .logo:hover {
+    color: var(--c-ink);
+  }
+
+  .logo-mark {
+    display: block;
+    width: 42px;
+    height: 42px;
+    filter: drop-shadow(0 6px 12px rgba(14, 116, 144, 0.22));
+  }
+
+  .logo-mark svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .logo-top {
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .logo-bottom {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--c-ink);
+  }
+
+  .logo--compact .logo-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo--compact .logo-bottom {
+    font-size: 1.05rem;
+  }
+</style>

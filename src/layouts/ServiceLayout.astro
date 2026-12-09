@@ -1,0 +1,656 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { SITE } from '../config/site';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import AreaCard from '../components/AreaCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import FAQ from '../components/FAQ.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { areaBySlug, serviceBySlug, serviceHref } from '../lib/links';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { data } = service;
+const serviceUrl = `${SITE.url}${serviceHref(service.id)}`;
+
+const articles = (await getCollection('blog'))
+  .filter((item) => !item.data.draft && item.data.primaryService === service.id)
+  .sort((a, b) => Number(b.data.pubDate ?? 0) - Number(a.data.pubDate ?? 0))
+  .slice(0, 3);
+
+const relatedServices = data.relatedServices
+  .map((slug) => serviceBySlug(slug))
+  .filter(Boolean);
+
+const relatedAreas = data.relatedAreas
+  .map((slug) => areaBySlug(slug))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const crumbs = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Layanan', href: '/#layanan' },
+  { label: data.title },
+];
+
+const schema = [
+  serviceSchema({
+    name: data.h1,
+    description: data.description,
+    url: serviceUrl,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Layanan', url: `${SITE.url}/#layanan` },
+    { name: data.title, url: serviceUrl },
+  ]),
+  ...(data.faq.length > 0 ? [faqSchema(data.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  keywords={data.keywords}
+  image={data.heroImage}
+  jsonLd={schema}
+>
+  <section class="service-hero">
+    <div class="service-hero-grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="service-hero-grid">
+        <div class="service-hero-copy">
+          <p class="eyebrow">Layanan AC Palembang</p>
+          <h1>{data.h1}</h1>
+          <p class="lead">{data.intro.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={19} />
+              Chat Teknisi Sekarang
+            </a>
+            <a class="btn btn-ghost" href="#harga">
+              Lihat Kisaran Harga
+              <Icon name="arrow" size={17} />
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li><Icon name="pin" size={16} /> Seluruh Kota Palembang</li>
+            <li><Icon name="wallet" size={16} /> Harga disepakati dulu</li>
+            <li><Icon name="shield" size={16} /> Garansi 30 hari</li>
+          </ul>
+        </div>
+
+        <figure class="service-hero-media" data-reveal>
+          <img
+            src={data.heroImage}
+            alt={data.heroAlt}
+            width="800"
+            height="597"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="media-badge">Sejak 2020</span>
+            <span>Teknisi berpengalaman dan terlatih</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Tentang layanan ini</p>
+        <h2 class="section-title">{data.h1}</h2>
+        {data.intro.body.map((par) => <p class="lead">{par}</p>)}
+      </div>
+      <div class="intro-aside" data-reveal style="--reveal-delay: 80ms">
+        <h3>Ringkasnya</h3>
+        <ul class="check-list">
+          <li><Icon name="check" size={16} /> Teknisi datang ke lokasi Anda</li>
+          <li><Icon name="check" size={16} /> Harga dan cakupan disepakati sebelum kerja</li>
+          <li><Icon name="check" size={16} /> Freon hanya ditambah setelah disetujui</li>
+          <li><Icon name="check" size={16} /> Laporan foto sebelum dan sesudah</li>
+          <li><Icon name="check" size={16} /> Semua merek AC dilayani</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    data.painSigns.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Tanda yang perlu diperhatikan</p>
+            <h2 class="section-title">Kapan unit Anda butuh layanan ini</h2>
+            <p class="lead">
+              Keluhan AC jarang muncul tiba-tiba tanpa tanda awal. Beberapa gejala
+              di bawah ini paling sering ditemui saat teknisi memeriksa unit di
+              Palembang.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            {data.painSigns.map((item, index) => (
+              <article class="sign-card" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <span class="sign-icon"><Icon name="thermometer" size={20} /></span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.scope.length > 0 && (
+      <section class="section" id="lingkup">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Lingkup pekerjaan</p>
+            <h2 class="section-title">Apa saja yang dikerjakan</h2>
+            <p class="lead">
+              Cakupan di bawah ini yang membedakan pekerjaan tuntas dengan
+              pekerjaan setengah jalan. Teknisi mengerjakan semuanya di lokasi.
+            </p>
+          </div>
+          <div class="scope-list">
+            {data.scope.map((block, index) => (
+              <article class="scope-block" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                <div class="scope-head">
+                  <span class="scope-num">{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{block.heading}</h3>
+                </div>
+                <p>{block.body}</p>
+                {block.items.length > 0 && (
+                  <dl class="scope-items">
+                    {block.items.map((item) => (
+                      <div>
+                        <dt>{item.name}</dt>
+                        <dd>{item.spec}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.pricing.length > 0 && (
+      <section class="section section--surface" id="harga">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Kisaran harga</p>
+            <h2 class="section-title">Patokan biaya sebelum teknisi datang</h2>
+            <p class="lead">
+              Angka di bawah adalah rentang pasar di Palembang. Harga akhir
+              dikonfirmasi lewat WhatsApp setelah jenis unit dan jumlahnya jelas.
+            </p>
+          </div>
+          {data.pricing.map((table, index) => (
+            <div class="price-block" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+              {table.intro && <p class="price-intro">{table.intro}</p>}
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Jenis pekerjaan</th>
+                      <th scope="col">Kisaran</th>
+                      <th scope="col">Catatan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr>
+                        <td>{row.item}</td>
+                        <td class="price-cell">{row.price}</td>
+                        <td>{row.note || '-'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {table.note && <p class="price-note">{table.note}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <ProcessTimeline
+    heading="Alur pemesanan dari chat sampai uji fungsi"
+    eyebrow="Alur kerja"
+    intro="Lima langkah ini dipakai setiap hari. Anda selalu tahu pekerjaan apa yang sedang dikerjakan dan berapa biayanya."
+  />
+
+  {
+    relatedAreas.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Jangkauan</p>
+            <h2 class="section-title">Area yang paling sering dilayani</h2>
+            <p class="lead">
+              Selain layanan ini, kami melayani seluruh Kota Palembang. Pilih area
+              untuk melihat konteks lokal dan layanan yang paling sering diminta
+              di sana.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            {relatedAreas.map((area, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <AreaCard
+                  slug={area.slug}
+                  title={area.title}
+                  desc={area.desc}
+                  icon={area.icon}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    relatedServices.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Layanan lain</p>
+            <h2 class="section-title">Pekerjaan yang sering digabung</h2>
+          </div>
+          <div class="grid grid-3">
+            {relatedServices.map((item, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <ServiceCard
+                  slug={item!.slug}
+                  title={item!.title}
+                  desc={item!.desc}
+                  icon={item!.icon}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    articles.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Bacaan terkait</p>
+            <h2 class="section-title">Artikel yang menjawab pertanyaan serupa</h2>
+          </div>
+          <div class="grid grid-3">
+            {articles.map((item, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+                <ArticleCard article={item} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {data.faq.length > 0 && <FAQ items={data.faq} />}
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .service-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(2.75rem, 6vw, 5rem);
+    background: linear-gradient(180deg, #fff, var(--c-bg));
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .service-hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(14, 116, 144, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 80% 10%, #000 5%, transparent 62%);
+    -webkit-mask-image: radial-gradient(ellipse at 80% 10%, #000 5%, transparent 62%);
+    pointer-events: none;
+  }
+
+  .service-hero .container {
+    position: relative;
+  }
+
+  .service-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: clamp(1.5rem, 3vw, 2.4rem);
+  }
+
+  .service-hero-copy h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.95rem, 4.2vw, 3.1rem);
+    letter-spacing: -0.032em;
+  }
+
+  .service-hero-copy .lead {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--c-ink-soft);
+  }
+
+  .hero-meta :global(svg) {
+    color: var(--c-primary);
+    flex-shrink: 0;
+  }
+
+  .service-hero-media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--c-bg-deep);
+    box-shadow: var(--shadow-md);
+  }
+
+  .service-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+
+  .service-hero-media figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(180deg, transparent, rgba(8, 47, 73, 0.82));
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+  }
+
+  .media-badge {
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--c-sky);
+    color: var(--c-primary-900);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .intro-aside {
+    padding: 1.4rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .intro-aside h3 {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .check-list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--c-ink-soft);
+  }
+
+  .check-list :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--c-success);
+  }
+
+  .sign-card {
+    padding: 1.3rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sign-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.85rem;
+    border-radius: 10px;
+    background: var(--c-sky-soft);
+    color: var(--c-primary);
+  }
+
+  .sign-card h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .sign-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+  }
+
+  .scope-list {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .scope-block {
+    padding: clamp(1.2rem, 2.4vw, 1.75rem);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .scope-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .scope-num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--c-sky);
+    letter-spacing: 0.06em;
+  }
+
+  .scope-head h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .scope-block > p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  .scope-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.65rem;
+    margin: 0;
+  }
+
+  .scope-items > div {
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-xs);
+    background: var(--c-bg);
+  }
+
+  .scope-items dt {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--c-ink);
+  }
+
+  .scope-items dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+
+  .price-block + .price-block {
+    margin-top: 1.5rem;
+  }
+
+  .price-intro {
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--c-muted);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  th,
+  td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: linear-gradient(180deg, var(--c-primary-700), var(--c-primary));
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 650;
+    border-bottom: 0;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:nth-child(even) {
+    background: rgba(242, 250, 252, 0.8);
+  }
+
+  tbody td:first-child {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .price-cell {
+    font-weight: 650;
+    color: var(--c-primary-700);
+    white-space: nowrap;
+  }
+
+  .price-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    color: var(--c-muted-2);
+  }
+
+  @media (max-width: 900px) {
+    .service-hero-grid,
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .table-wrap {
+      border-radius: var(--radius-xs);
+    }
+
+    table {
+      min-width: 520px;
+    }
+  }
+</style>

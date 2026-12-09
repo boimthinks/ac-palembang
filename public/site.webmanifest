@@ -1,0 +1,16 @@
+{
+  "name": "AC Palembang",
+  "short_name": "AC Palembang",
+  "description": "Jasa cuci AC, service AC, bongkar pasang, isi freon, dan perawatan bulanan di Kota Palembang.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2FAFC",
+  "theme_color": "#0E7490",
+  "lang": "id",
+  "icons": [
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

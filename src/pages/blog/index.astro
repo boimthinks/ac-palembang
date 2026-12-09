@@ -1,0 +1,209 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getPublishedArticles } from '../../lib/articles';
+import { SERVICES, SITE } from '../../config/site';
+import { webPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { serviceHref } from '../../lib/links';
+
+const articles = await getPublishedArticles();
+
+const title = 'Blog AC Palembang: Panduan Cuci, Service & Perawatan';
+const description =
+  'Artikel tentang cuci AC, service, isi freon, dan perawatan AC di Palembang. Panduan biaya, tanda kerusakan, dan pengalaman teknisi lapangan.';
+
+const schema = [
+  webPageSchema({
+    name: title,
+    description,
+    url: `${SITE.url}/blog/`,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Blog', url: `${SITE.url}/blog/` },
+  ]),
+];
+
+const upcoming = [
+  'Berapa biaya cuci AC di Palembang dan apa yang memengaruhi',
+  'Tanda AC butuh freon versus tanda kebocoran freon',
+  'Kenapa AC tidak dingin padahal sudah dicuci',
+  'Jadwal cuci AC untuk rumah dekat sungai dan jalan raya',
+  'Beda service center resmi dan jasa panggilan AC',
+  'Kesalahan pasang AC yang bikin unit cepat rusak',
+];
+---
+
+<PageLayout
+  title={title}
+  h1="Catatan Teknisi AC dari Lapangan Palembang"
+  description={description}
+  eyebrow="Blog AC"
+  lead="Panduan tentang cuci AC, service, isi freon, dan perawatan unit di rumah, ruko, dan kantor Palembang. Ditulis dari pengalaman lapangan, bukan definisi umum."
+  breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Blog' }]}
+  image="/images/og/og-blog-ac-palembang.webp"
+  jsonLd={schema}
+>
+  <section class="section">
+    <div class="container">
+      {
+        articles.length > 0 ? (
+          <div class="grid grid-3">
+            {articles.map((article, index) => (
+              <div data-reveal style={`--reveal-delay: ${(index % 3) * 70}ms`}>
+                <ArticleCard article={article} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="blog-empty" data-reveal>
+            <span class="blog-empty-icon"><Icon name="clipboard" size={30} /></span>
+            <h2>Artikel sedang disiapkan</h2>
+            <p>
+              Kami menulis panduan berdasarkan pekerjaan lapangan di Palembang,
+              bukan ringkasan umum. Beberapa topik yang sedang disusun:
+            </p>
+            <ul class="blog-topics">
+              {upcoming.map((topic) => (
+                <li><Icon name="check" size={15} /> {topic}</li>
+              ))}
+            </ul>
+            <div class="btn-row blog-empty-actions">
+              <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} />
+                Tanya Langsung via WhatsApp
+              </a>
+              <a class="btn btn-ghost" href="/#layanan">
+                Lihat Layanan
+                <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Jelajahi layanan</p>
+        <h2 class="section-title">Butuh penjelasan yang lebih spesifik?</h2>
+        <p class="lead">
+          Halaman layanan memuat lingkup kerja, standar material, alur
+          pengerjaan, dan pertanyaan teknis yang sering muncul.
+        </p>
+      </div>
+      <div class="blog-service-links">
+        {
+          SERVICES.map((service) => (
+            <a href={serviceHref(service.slug)} class="blog-service-link">
+              <Icon name={service.icon} size={18} />
+              {service.title}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .blog-empty {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+
+  .blog-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .blog-empty h2 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+  }
+
+  .blog-empty > p {
+    max-width: 58ch;
+    margin-inline: auto;
+    color: var(--c-muted);
+  }
+
+  .blog-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.2rem;
+    max-width: 620px;
+    margin: 1.4rem auto 1.8rem;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .blog-topics li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--c-ink-soft);
+  }
+
+  .blog-topics :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--c-primary);
+  }
+
+  .blog-empty-actions {
+    justify-content: center;
+  }
+
+  .blog-service-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .blog-service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--c-ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .blog-service-link:hover {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+
+  @media (max-width: 560px) {
+    .blog-topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

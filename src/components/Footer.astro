@@ -1,0 +1,252 @@
+---
+import { AREAS, SERVICES, SITE } from '../config/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import GoogleSourcePreferences from './GoogleSourcePreferences.astro';
+import { HREF, areaHref, serviceHref } from '../lib/links';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <Logo />
+      </div>
+      <p class="footer-desc">
+        Jasa cuci AC, service AC, bongkar pasang, isi freon, dan perawatan
+        bulanan untuk rumah, ruko, dan kantor di Kota Palembang. Teknisi datang
+        ke lokasi dengan harga disepakati sebelum kerja.
+      </p>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="pin" size={17} />
+          <span>{SITE.addressLine}</span>
+        </li>
+        <li>
+          <Icon name="phone" size={17} />
+          <a href={SITE.phoneHref}>{SITE.phone}</a>
+        </li>
+        <li>
+          <Icon name="clock" size={17} />
+          <span>{SITE.hours}</span>
+        </li>
+      </ul>
+      <a class="footer-wa" href={SITE.whatsappHref} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={19} />
+        Chat WhatsApp
+      </a>
+    </div>
+
+    <nav class="footer-col" aria-label="Layanan">
+      <h2>Layanan</h2>
+      <ul>
+        {SERVICES.map((service) => (
+          <li><a href={serviceHref(service.slug)}>{service.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Area layanan">
+      <h2>Area Layanan</h2>
+      <ul>
+        {AREAS.map((area) => (
+          <li><a href={areaHref(area.slug)}>{area.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Halaman</h2>
+      <ul>
+        <li><a href={HREF.tentangKami}>Tentang Kami</a></li>
+        <li><a href={HREF.galeri}>Galeri Pekerjaan</a></li>
+        <li><a href={HREF.blog}>Blog AC</a></li>
+        <li><a href={HREF.kontak}>Kontak</a></li>
+      </ul>
+      <h2 class="footer-area-title">Catatan Layanan</h2>
+      <p class="footer-area">{SITE.hoursNote}. Melayani seluruh Kota Palembang, termasuk area di luar daftar dengan konfirmasi.</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {SITE.name}. Seluruh hak cipta dilindungi.</p>
+    <div class="footer-bottom-right">
+      <GoogleSourcePreferences />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--c-ink);
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.9rem;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    padding-block: clamp(2.75rem, 6vw, 4.25rem);
+  }
+
+  .footer-logo {
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-logo :global(.logo-top) {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .footer-logo :global(.logo-bottom) {
+    color: #fff;
+  }
+
+  .footer-desc {
+    margin-bottom: 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .footer-contact {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .footer-contact :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--c-sky);
+  }
+
+  .footer-contact a {
+    color: #fff;
+    font-weight: 550;
+  }
+
+  .footer-contact a:hover {
+    color: var(--c-sky);
+  }
+
+  .footer-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: var(--c-wa);
+    color: #06331a;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 0.86rem;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .footer-wa:hover {
+    color: #06331a;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
+  }
+
+  .footer-col h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .footer-col ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  .footer-col a {
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .footer-col a:hover {
+    color: var(--c-sky);
+  }
+
+  .footer-area-title {
+    margin-top: 1.75rem;
+  }
+
+  .footer-area {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

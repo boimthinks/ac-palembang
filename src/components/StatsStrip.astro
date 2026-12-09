@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  {
+    icon: 'drop',
+    title: 'Cuci sampai outdoor',
+    text: 'Unit outdoor ikut dibersihkan, bukan hanya indoor disemprot.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Harga disepakati dulu',
+    text: 'Anda tahu angka dan cakupannya sebelum teknisi mulai bekerja.',
+  },
+  {
+    icon: 'shield',
+    title: 'Garansi 30 hari',
+    text: 'Masalah yang muncul dari pengerjaan kami tangani tanpa biaya ulang.',
+  },
+  {
+    icon: 'clock',
+    title: 'Sejak 2020 di Palembang',
+    text: 'Dibangun dari pengalaman harian di lapangan, bukan kursus singkat.',
+  },
+];
+---
+
+<div class="stats-strip">
+  <div class="container stats-grid">
+    {
+      items.map((item, index) => (
+        <div class="stat" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+          <span class="stat-icon"><Icon name={item.icon} size={20} /></span>
+          <div>
+            <strong>{item.title}</strong>
+            <p>{item.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .stats-strip {
+    position: relative;
+    z-index: 2;
+    background: #fff;
+    border-block: 1px solid var(--c-line);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1.5rem 1.25rem;
+    background: #fff;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .stat strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .stat p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat:nth-child(3) {
+      border-left: 0;
+    }
+
+    .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--c-line);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat + .stat {
+      border-left: 0;
+      border-top: 1px solid var(--c-line);
+    }
+  }
+</style>

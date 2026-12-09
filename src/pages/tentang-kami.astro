@@ -1,0 +1,355 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import { AREAS, SITE } from '../config/site';
+import {
+  aboutPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '../lib/schema';
+import { areaHref } from '../lib/links';
+
+const title = 'Tentang AC Palembang: Teknisi AC Panggilan Sejak 2020';
+const description =
+  'Profil AC Palembang, jasa cuci dan service AC panggilan di Kota Palembang sejak 2020. Teknisi berpengalaman, harga disepakati sebelum kerja, garansi 30 hari.';
+
+const faqs = [
+  {
+    q: 'Siapa yang mengerjakan pekerjaan di lapangan?',
+    a: 'Teknisi inti kami yang sudah terbiasa menangani unit rumah, ruko, dan kantor. Saat pesanan padat, teknisi mitra yang sudah biasa bekerja bersama kami ikut membantu, dengan standar kerja yang sama.',
+  },
+  {
+    q: 'Apakah benar harga tidak berubah setelah teknisi datang?',
+    a: 'Harga pekerjaan utama disepakati sebelum teknisi berangkat. Kalau saat pemeriksaan ditemukan kerusakan tambahan, teknisi menjelaskan temuan dan biayanya lebih dulu. Pekerjaan tambahan hanya jalan setelah Anda setuju.',
+  },
+  {
+    q: 'Apakah ada biaya survei?',
+    a: 'Untuk rumah dan ruko di dalam Kota Palembang, pemeriksaan awal dan estimasi tidak dikenakan biaya. Untuk pekerjaan dengan banyak unit atau kontrak bulanan, survei dijadwalkan terpisah.',
+  },
+  {
+    q: 'Bagaimana garansi bekerja?',
+    a: 'Garansi 30 hari berlaku untuk masalah yang muncul dari pengerjaan kami, misalnya unit kembali menetes setelah dibongkar atau bunyi yang sama muncul lagi. Kerusakan baru di luar lingkup pekerjaan diperiksa ulang dan diberi penawaran.',
+  },
+];
+
+const schema = [
+  aboutPageSchema({
+    name: title,
+    description,
+    url: `${SITE.url}/tentang-kami/`,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Tentang Kami', url: `${SITE.url}/tentang-kami/` },
+  ]),
+  faqSchema(faqs),
+];
+---
+
+<PageLayout
+  title={title}
+  h1="Teknisi AC Panggilan yang Tumbuh dari Pengalaman Lapangan"
+  description={description}
+  eyebrow="Tentang Kami"
+  lead="AC Palembang berdiri sejak 2020. Berawal dari pengalaman kerja di perusahaan jasa AC di Baturaja, usaha ini pindah dan tumbuh di Kota Palembang dengan satu prinsip sederhana: pekerjaan tuntas dan harga jelas dari awal."
+  breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Tentang Kami' }]}
+  image="/images/og/og-tentang-ac-palembang.webp"
+  jsonLd={schema}
+>
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy" data-reveal>
+        <p class="eyebrow">Cerita singkat</p>
+        <h2 class="section-title">Dibangun dari kebiasaan kerja harian</h2>
+        <p>
+          Sebelum membuka usaha sendiri, pendiri AC Palembang bekerja di sebuah
+          perusahaan jasa cuci dan service AC di Baturaja. Pengalaman itu membentuk
+          cara kerja yang masih dipakai sampai sekarang: mencatat kondisi unit,
+          menjelaskan temuan ke pemilik, dan tidak menambah freon tanpa izin.
+        </p>
+        <p>
+          Setelah berhenti pada 2020, ia pindah ke Kota Palembang dan membangun
+          usaha dari nol. Pelanggan pertama adalah rumah dan ruko di sekitar tempat
+          tinggal. Dari mulut ke mulut, pekerjaan bertambah ke kantor kecil, kos,
+          dan usaha keluarga yang membutuhkan perawatan rutin.
+        </p>
+        <p>
+          Hari ini AC Palembang melayani seluruh Kota Palembang dengan teknisi
+          inti yang dibantu jaringan teknisi mitra saat pesanan padat. Standar
+          kerjanya tetap sama, baik untuk satu unit di rumah maupun sepuluh unit
+          di sebuah kantor.
+        </p>
+      </div>
+
+      <aside class="about-side" data-reveal style="--reveal-delay: 90ms">
+        <h3>Ringkasan usaha</h3>
+        <dl class="about-facts">
+          <div>
+            <dt>Berdiri</dt>
+            <dd>{SITE.founded}</dd>
+          </div>
+          <div>
+            <dt>Basis</dt>
+            <dd>Kec. Bukit Kecil, Kota Palembang</dd>
+          </div>
+          <div>
+            <dt>Layanan utama</dt>
+            <dd>Cuci, service, bongkar pasang, isi freon, perawatan bulanan</dd>
+          </div>
+          <div>
+            <dt>Jangkauan</dt>
+            <dd>Seluruh Kota Palembang</dd>
+          </div>
+          <div>
+            <dt>Jam layanan</dt>
+            <dd>{SITE.hours}</dd>
+          </div>
+          <div>
+            <dt>Garansi</dt>
+            <dd>30 hari untuk pengerjaan</dd>
+          </div>
+        </dl>
+        <a class="btn btn-primary about-side-cta" href={SITE.whatsappHref} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Chat Admin
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Cara kami bekerja</p>
+        <h2 class="section-title">Delapan kebiasaan yang membedakan pekerjaan kami</h2>
+        <p class="lead">
+          Kebiasaan ini bukan slogan. Semuanya bisa Anda cek sendiri saat teknisi
+          bekerja di lokasi.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        {
+          [
+            {
+              icon: 'drop',
+              title: 'Cuci sampai outdoor',
+              body: 'Membersihkan indoor saja tidak cukup. Kondensor outdoor yang tertutup debu membuat kompresor bekerja lebih berat dan tagihan listrik naik.',
+            },
+            {
+              icon: 'wallet',
+              title: 'Harga disepakati sebelum kerja',
+              body: 'Anda tahu angka dan cakupannya sebelum teknisi membuka unit. Perubahan hanya terjadi setelah Anda menyetujuinya.',
+            },
+            {
+              icon: 'gauge',
+              title: 'Tidak menambah freon tanpa izin',
+              body: 'Freon hanya ditambah jika tekanan memang kurang. Kalau penyebabnya kotoran atau komponen, kami jelaskan itu lebih dulu.',
+            },
+            {
+              icon: 'camera',
+              title: 'Laporan foto sebelum dan sesudah',
+              body: 'Kondisi unit, bagian yang dibongkar, dan hasil akhir didokumentasikan. Anda tidak perlu menebak apa yang dikerjakan.',
+            },
+            {
+              icon: 'shield',
+              title: 'Garansi pengerjaan 30 hari',
+              body: 'Masalah yang sama akibat pengerjaan kami ditangani ulang tanpa biaya jasa.',
+            },
+            {
+              icon: 'calendar',
+              title: 'Kontrak perawatan bulanan',
+              body: 'Ruko, kantor, dan usaha dengan beberapa unit bisa memakai jadwal berkala agar AC tidak mogok saat jam sibuk.',
+            },
+            {
+              icon: 'clock',
+              title: 'Datang sesuai jadwal',
+              body: 'Jadwal dikonfirmasi lewat WhatsApp sebelum teknisi berangkat, supaya Anda tidak menunggu seharian.',
+            },
+            {
+              icon: 'users',
+              title: 'Teknisi berpengalaman dan terlatih',
+              body: 'Teknisi inti dibantu mitra yang sudah biasa bekerja bersama kami, dengan standar kerja dan alat yang sama.',
+            },
+          ].map((item, index) => (
+            <article class="habit-card" data-reveal style={`--reveal-delay: ${index * 50}ms`}>
+              <span class="habit-icon"><Icon name={item.icon} size={20} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Jangkauan</p>
+        <h2 class="section-title">Sembilan area yang paling sering kami layani</h2>
+        <p class="lead">
+          Selain sembilan area ini, kami tetap melayani kecamatan lain di Kota
+          Palembang dengan konfirmasi jadwal.
+        </p>
+      </div>
+      <div class="about-areas">
+        {
+          AREAS.map((area) => (
+            <a href={areaHref(area.slug)} class="about-area-link">
+              <Icon name="pin" size={15} />
+              {area.title}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ProcessTimeline
+    heading="Alur pemesanan yang dipakai setiap hari"
+    eyebrow="Alur kerja"
+    intro="Lima langkah ini berlaku untuk satu unit di rumah maupun beberapa unit di kantor."
+  />
+
+  <FAQ
+    items={faqs}
+    heading="Pertanyaan tentang cara kerja kami"
+    eyebrow="FAQ"
+    intro="Kalau ada yang belum jelas, tanyakan langsung lewat WhatsApp."
+  />
+</PageLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .about-copy p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--c-ink-soft);
+  }
+
+  .about-side {
+    padding: 1.5rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about-side h3 {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .about-facts {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0 0 1.4rem;
+  }
+
+  .about-facts > div {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--c-line);
+  }
+
+  .about-facts > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .about-facts dt {
+    margin-bottom: 0.1rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted-2);
+  }
+
+  .about-facts dd {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--c-ink);
+  }
+
+  .about-side-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .habit-card {
+    padding: 1.3rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .habit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.85rem;
+    border-radius: 10px;
+    background: var(--c-sky-soft);
+    color: var(--c-primary);
+  }
+
+  .habit-card h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .habit-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+  }
+
+  .about-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .about-area-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--c-ink-soft);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .about-area-link:hover {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+
+  .about-area-link :global(svg) {
+    color: var(--c-primary);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

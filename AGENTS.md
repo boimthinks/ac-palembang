@@ -1,0 +1,80 @@
+# AC Palembang (acpalembang.web.id) — Agent Instructions
+
+## Aturan Komunikasi
+- **Bahasa**: selalu Bahasa Indonesia dalam semua respon, pesan, dan percakapan.
+- Tanpa emoji, tanpa em dash.
+
+## Akses Data
+- **SUMBER-PENGETAHUAN.md** (root project) wajib dibaca untuk identitas, layanan, harga, area, brand voice, dan arsitektur URL. Ini sumber kebenaran tunggal untuk konten.
+- Sumber kebenaran teknis: `src/content/` (koleksi `services`, `areas`, `portfolio`, `blog`) dan `src/config/site.ts`.
+- Riset keyword pendukung: `Keyword Stats 2026-12-04 at 17_52_20.csv` (UTF-16, konversi dulu dengan `iconv -f UTF-16 -t UTF-8`).
+
+## Skill Penulisan
+- Riset keyword dan entity mapping: skill **`pakar-entity-seo`** (TAHAP 0 sampai LANGKAH 3).
+- Penulisan dan editing artikel: skill **`penulis-ahli`** (humanizer + SEO/GEO + non-komoditas, otomatis membaca SUMBER-PENGETAHUAN.md).
+
+## Tech Stack
+- **Framework**: Astro 7.x, output static, `build.format: 'directory'`, `trailingSlash: 'ignore'` + tautan internal selalu berakhiran slash.
+- **Styling**: CSS custom properties di `src/styles/tokens.css` + `global.css`, tanpa Tailwind.
+- **Content**: Astro Content Collections + loader `glob`.
+- **Interaktif**: three.js hanya di homepage (dynamic import), Lenis, IntersectionObserver reveal.
+- **Font**: `@fontsource-variable/plus-jakarta-sans` (display) dan `@fontsource-variable/inter` (body).
+
+## Key Commands
+- `npm run dev`: dev server (port 4353 lewat `_workflow/dev.py`)
+- `npm run build`: build statis ke `dist/`
+- `npm run check`: `astro check`
+- `npm run deploy`: build + upload `dist/` ke cPanel DomaiNesia (setelah domain dan folder hosting siap)
+
+## Deployment Target
+
+- **Platform:** DomaiNesia cPanel Addon Domain
+- **Target Path:** `/home/apitowpc/acpalembang.web.id/`
+- **Status:** domain belum dibeli, folder hosting belum dibuat. Tahap awal dikerjakan lokal, deploy menunggu instruksi pemilik.
+- **Metode:** skill `cpanel-domainesia` setelah DNS, doc root, dan SSL siap. Jangan deploy sebelum domain aktif.
+- `.htaccess` sumbernya di `public/.htaccess`, paksaan HTTPS memakai `%{HTTP:X-Forwarded-Proto}` (server di balik proxy), bukan `%{HTTPS}`.
+
+## Project Structure
+- `src/pages/`: rute. Money page layanan di root (`/cuci-ac/`, `/service-ac/`, `/bongkar-pasang-ac/`, `/isi-freon-ac/`, `/perawatan-ac-bulanan/`), area di `/area/[slug]/`, blog di `/blog/`.
+- `src/content/{services,areas,portfolio,blog}`: konten markdown.
+- `src/layouts/`: `BaseLayout`, `ServiceLayout`, `AreaLayout`, `PageLayout`, `ArticleLayout`.
+- `src/components/`: Header, Footer, SEO, JsonLd, ThreeHero, kartu, FAQ, CTA, tombol WhatsApp.
+- `src/lib/`: `schema.ts` (JSON-LD), `articles.ts` (filter draft), `links.ts`.
+- `public/images/{layanan,area,galeri,blog,og}`: gambar `.webp`.
+
+## Konvensi Project
+- **Warna**: primary `#0E7490` (cyan gelap), navy `#082F49`, aksen `#38BDF8`, bg `#F2FAFC`. Kesan sejuk, bersih, teknis.
+- **Slug layanan**: `cuci-ac`, `service-ac`, `bongkar-pasang-ac`, `isi-freon-ac`, `perawatan-ac-bulanan`.
+- **Slug area**: `sukarami-kenten`, `plaju-seberang-ulu`, `ilir-timur`, `ilir-barat`, `jakabaring`, `alang-alang-lebar`, `km-5-km-12`, `kalidoni-bukit-sangkal`, `kemuning-sako`.
+- **Galeri** tidak memakai nama pelanggan. Selalu "Lingkup Pekerjaan" dan jenis unit.
+- **Title** 50 - 60 karakter, **description** 110 - 160 karakter. Dicek setelah build.
+- Halaman blog memakai `getPublishedArticles()` dari `src/lib/articles.ts` supaya `draft: true` tidak tayang.
+- Artikel draft disimpan `draft: true` dengan `pubDate`; jangan hapus flag tanpa instruksi.
+- Harga selalu rentang dan wajib menyebut apa yang belum termasuk.
+- Larangan klaim: bukan service center resmi merek, tanpa angka unit/pelanggan karangan, tanpa testimoni fiktif.
+- Hormati `prefers-reduced-motion` untuk semua efek scroll dan three.js.
+- three.js hanya dimuat di homepage, ditunda ke idle, dan hanya untuk layar >= 768px.
+
+### Aturan Trailing Slash (WAJIB)
+
+Semua URL halaman berakhiran slash.
+
+- Benar: `/cuci-ac/`, `/area/kenten/`, `/blog/<slug>/`, `/kontak/`, `/tentang-kami/`.
+- Salah: `/cuci-ac`, `/blog`, `/kontak`.
+- Pengecualian: beranda `/`, anchor `/#layanan`, dan berkas statis (`/images/x.webp`, `/favicon.svg`).
+
+Jangan menulis `href="/path"` langsung. Pakai helper `src/lib/links.ts` (`serviceHref()`, `areaHref()`, `articleHref()`, `HREF.*`, `denganPath()`). Berlaku juga untuk `NAV` di `src/config/site.ts`, breadcrumb, canonical, JSON-LD, dan tautan markdown artikel.
+
+Pemeriksaan wajib setelah build: `python3 _workflow/cek_trailing_slash.py` (didaftarkan sebagai `cek_trailing_slash` di `_workflow/situs.py`, otomatis dijalankan `ship.py`).
+
+## Recent Updates & Progress
+- [x] `SUMBER-PENGETAHUAN.md` dan `AGENTS.md` dibuat dari data pemilik.
+- [x] Riset keyword awal diterima (fokus service AC, cuci AC, pasang AC, area Kenten dan Plaju).
+- [x] Scaffold Astro, config, tokens, komponen, layout, three.js homepage.
+- [x] 5 money page layanan, 9 halaman area, galeri, tentang-kami, kontak, blog index, 404.
+- [x] Aset publik: favicon (SVG/ICO/PNG), webmanifest, robots, llms.txt, OG 1200x630, gambar placeholder.
+- [x] Terdaftar di `_workflow/situs.py` (ID 17, port 4353, cek trailing slash).
+- [x] `npm run build` bersih, `astro check` tanpa error, `cek_trailing_slash.py` dan `cek_tautan.py` lolos.
+- [ ] Gambar artikel: masih placeholder hasil generate lokal. Ganti dengan foto Google Flow lewat `gambar.py` sebelum terbit.
+- [ ] Artikel blog pertama (10 topik sudah tersedia di SUMBER-PENGETAHUAN bagian 12).
+- [ ] Domain, DNS, doc root, SSL, lalu deploy.

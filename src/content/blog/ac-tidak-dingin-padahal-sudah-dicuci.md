@@ -13,7 +13,7 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: jakabaring
 author: "Tim AC Palembang"
-pubDate: 2026-12-11
+pubDate: 2026-12-09
 draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform testing a white split AC indoor unit in a neat modern minimalist bedroom in Palembang, digital thermometer held at the air outlet and a clamp meter around the power cable, front casing securely refitted after cleaning, a small notebook with readings on a clean bedside table, smooth light grey walls and laminate floor, soft daylight through a linen curtain, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---

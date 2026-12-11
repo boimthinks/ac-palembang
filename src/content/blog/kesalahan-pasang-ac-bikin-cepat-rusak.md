@@ -13,7 +13,7 @@ primaryService: bongkar-pasang-ac
 secondaryService: service-ac
 primaryArea: kemuning-sako
 author: "Tim AC Palembang"
-pubDate: 2026-12-11
+pubDate: 2026-12-06
 draft: false
 imgPrompt: "Professional editorial photograph of two Indonesian air conditioning technicians in matching clean dark teal uniforms installing a brand new white split AC indoor unit on a smooth freshly painted wall of a bright empty bedroom in a modern minimalist house in Palembang, one technician pressing a spirit level against the top edge of the unit while the other drives the mounting bracket screw, copper pipe coil and white cable roll placed neatly on a protective drop cloth, cardboard packaging stacked to the side, clean light grey walls and new laminate flooring, bright daylight through a large bare window, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---

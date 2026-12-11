@@ -13,7 +13,7 @@ primaryService: service-ac
 secondaryService: bongkar-pasang-ac
 primaryArea: ilir-barat
 author: "Tim AC Palembang"
-pubDate: 2026-12-11
+pubDate: 2026-12-07
 draft: false
 imgPrompt: "Professional architectural photograph of a well maintained trading street in Ilir Barat, Palembang, renovated two storey shophouses with crisp white and soft pastel painted masonry walls, clean glass storefronts and new awnings, white split AC outdoor units mounted neatly above the covered walkway, orderly displays under the arcade, clean swept paving and tidy street furniture, clear warm afternoon light with clean geometric shadows, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---

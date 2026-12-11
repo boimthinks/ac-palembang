@@ -13,7 +13,7 @@ primaryService: cuci-ac
 secondaryService: perawatan-ac-bulanan
 primaryArea: plaju-seberang-ulu
 author: "Tim AC Palembang"
-pubDate: 2026-12-11
+pubDate: 2026-12-08
 draft: false
 imgPrompt: "Professional architectural photograph of a neat row of modern minimalist houses along a clean paved lane in Plaju, Seberang Ulu, Palembang, smooth cream and light grey painted concrete walls with simple gable roofs, white split AC outdoor units mounted tidily under the eaves behind slim grilles, a straight paved street with fresh drainage covers and evenly spaced young trees, no clutter along the road, bright clear morning light, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---

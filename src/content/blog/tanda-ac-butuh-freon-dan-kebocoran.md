@@ -13,7 +13,7 @@ primaryService: isi-freon-ac
 secondaryService: service-ac
 primaryArea: sukarami-kenten
 author: "Tim AC Palembang"
-pubDate: 2026-12-11
+pubDate: 2026-12-10
 draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform connecting blue and red manifold gauge hoses to the service valves of a white outdoor condenser unit mounted on the clean exterior wall of a modern minimalist house in Palembang, the gauge dials clearly visible and in sharp focus, a refrigerant cylinder standing upright on a rubber mat beside him, tidy painted wall with a neat cable duct, trimmed hedge and freshly swept paved yard behind, soft tropical afternoon light, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---

@@ -3,6 +3,10 @@
 # Disimpan di public/ agar ikut ter-build ke dist/ dan terbawa setiap deploy.
 # ==============================================================================
 
+# Direktori tanpa index tidak boleh menampilkan daftar berkas
+Options -Indexes
+DirectoryIndex index.html index.php
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -13,7 +17,7 @@
   #    HTTPS sudah dipaksa oleh HSTS (Strict-Transport-Security preload).
 
   # B. Standarisasi non-www
-  RewriteCond %{HTTP_HOST} ^www\.kontraktorbatam\.web\.id$ [NC]
+  RewriteCond %{HTTP_HOST} ^www\.acpalembang\.web\.id$ [NC]
   RewriteRule ^(.*)$ https://acpalembang.web.id/$1 [R=301,L]
 
   # C. Trailing slash untuk halaman, kecuali berkas fisik

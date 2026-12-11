@@ -78,6 +78,9 @@ Pemeriksaan wajib setelah build: `python3 _workflow/cek_trailing_slash.py` (dida
 - [x] 20 gambar hasil Google Flow sudah di-sync ke `public/images/` (WebP 800x597, EXIF POCO M4 + GPS). Antrean gambar kosong.
 - [x] Repo git dibuat, remote `https://github.com/boimthinks/ac-palembang.git`, commit awal `ffeecac` sudah di-push.
 - [x] Rencana 30 judul artikel dari CSV keyword, tersimpan di `RENCANA-ARTIKEL.md` dan terdaftar sebagai `rencana` di `_workflow/situs.py`.
+- [x] Domain `acpalembang.web.id` aktif (SSL jalan), dideploy ke cPanel DomaiNesia (`/home/apitowpc/acpalembang.web.id/`) via skill `cpanel-domainesia`. 26 halaman tayang.
+- [x] Prompt OG image (beranda, blog, galeri, kontak, tentang kami) ada di `OG-IMAGE-PROMPT.md`, memakai karakter `@Fajri Teknisi AC` di Google Flow. Meta `og:image:width/height` sudah sesuai berkas asli.
+- [ ] Ganti 5 OG statis yang masih abstrak dengan hasil Google Flow, lalu konversi ke WebP 1200x630 di `public/images/og/`.
 - [x] Gelombang 1 selesai: 6 artikel terbit (`draft: false`, 11 Des 2026) + 6 draft (`draft: true`, rencana 12-17 Des 2026). 12 prompt gambar tercatat di `_workflow/inbox-gambar/ANTREAN.md`.
 - [x] 12 gambar blog hasil Google Flow sudah masuk dan menggantikan placeholder (`gambar.py sync --force`, WebP 800x597, EXIF POCO + GPS). Antrean gambar kosong, arsip di `_workflow/arsip-antrean/acpalembang.web.id/2026-12.md`.
 - [ ] Terbitkan 6 draft satu per hari lewat `terbit.py` (rencana 12 sampai 17 Desember 2026).

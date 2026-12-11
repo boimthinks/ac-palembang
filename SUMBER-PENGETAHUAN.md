@@ -239,9 +239,25 @@ imgPrompt: "Photorealistic photo of ..., Palembang, ..."
 
 ## 11. Daftar Artikel Terbit (anti-duplikasi)
 
-| Slug | Judul | Tanggal | Layanan | Area | Insight |
+Gelombang 1, 11 Desember 2026. Enam artikel terbit, enam draft menunggu gambar
+dan tanggal terbit.
+
+| Slug | Judul | Tanggal | Layanan | Area | Status |
 |---|---|---|---|---|---|
-| belum ada | - | - | - | - | - |
+| `biaya-cuci-ac-palembang-per-pk` | Biaya Cuci AC Palembang per PK dan Faktor yang Menentukan | 2026-12-11 | cuci-ac | ilir-timur | terbit |
+| `tanda-ac-butuh-freon-dan-kebocoran` | Tanda AC Butuh Freon dan Ciri Kebocoran yang Sering Keliru | 2026-12-11 | isi-freon-ac | sukarami-kenten | terbit |
+| `ac-tidak-dingin-padahal-sudah-dicuci` | AC Tidak Dingin padahal Sudah Dicuci, Penyebab Sering Luput | 2026-12-11 | service-ac | jakabaring | terbit |
+| `jadwal-cuci-ac-rumah-dekat-sungai` | Jadwal Cuci AC Rumah Dekat Sungai dan Tepi Jalan Palembang | 2026-12-11 | cuci-ac | plaju-seberang-ulu | terbit |
+| `service-center-resmi-atau-jasa-panggilan` | Service Center Resmi atau Jasa Panggilan, Pilih yang Mana | 2026-12-11 | service-ac | ilir-barat | terbit |
+| `kesalahan-pasang-ac-bikin-cepat-rusak` | Kesalahan Pasang AC yang Bikin Unit Cepat Rusak dan Bocor | 2026-12-11 | bongkar-pasang-ac | kemuning-sako | terbit |
+| `perawatan-ac-ruko-dan-kantor` | Perawatan AC Ruko dan Kantor agar Tidak Ganggu Jam Usaha | rencana 2026-12-12 | perawatan-ac-bulanan | ilir-timur | draft |
+| `service-ac-daikin-palembang` | Service AC Daikin Palembang, Hal yang Perlu Dicek Dulu | rencana 2026-12-13 | service-ac | sukarami-kenten | draft |
+| `service-ac-gunung-salju-palembang` | Service AC Gunung Salju Palembang, Keluhan dan Solusinya | rencana 2026-12-14 | service-ac | plaju-seberang-ulu | draft |
+| `service-center-sanken-palembang` | Service Center Sanken Palembang dan Pilihan Jasa Panggilan | rencana 2026-12-15 | service-ac | km-5-km-12 | draft |
+| `service-ac-palembang-24-jam` | Service AC Palembang 24 Jam, Apa yang Realistis Malam Hari | rencana 2026-12-16 | service-ac | kalidoni-bukit-sangkal | draft |
+| `cuci-ac-rumah-palembang-waktu-kerja` | Cuci AC Rumah Palembang, Berapa Lama dan Apa yang Dikerjakan | rencana 2026-12-17 | cuci-ac | alang-alang-lebar | draft |
+
+Rencana 30 judul lengkap ada di `RENCANA-ARTIKEL.md` di root project.
 
 Setiap artikel masuk, tambahkan baris di sini.
 

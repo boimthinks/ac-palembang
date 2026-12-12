@@ -14,7 +14,7 @@ secondaryService: cuci-ac
 primaryArea: ilir-timur
 author: "Tim AC Palembang"
 pubDate: 2026-12-12
-draft: true
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform performing scheduled maintenance on a white split AC indoor unit inside a tidy modern shophouse in Palembang before opening hours, front casing open and filter cleaned, brush and vacuum in hand, chairs stacked neatly on tables with a clean floor beneath, orderly shelves in soft focus behind, warm morning light entering through the half raised roller door, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Kesalahan paling umum saat mengurus AC di ruko dan kantor bukan pada teknisinya. Masalahnya ada pada waktu memanggil teknisi. Kalau perawatan dijadwalkan setelah unit bermasalah, pekerjaan otomatis dilakukan pada jam usaha yang sedang sibuk.

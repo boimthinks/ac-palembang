@@ -13,8 +13,8 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: sukarami-kenten
 author: "Tim AC Palembang"
-pubDate: 2026-12-13
-draft: true
+pubDate: 2026-12-14
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform checking the indoor unit of a white split air conditioner on a smooth wall in a neat modern minimalist living room in Palembang, a small notebook with error code notes resting on a clean side table beside him, remote control placed squarely next to the notebook, tidy room with light grey walls and a simple fabric sofa, soft daylight from a large window, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Daikin termasuk merek yang cukup banyak dipakai di Palembang, terutama pada rumah yang dibangun dalam sepuluh tahun terakhir. Unitnya dikenal dengan kontrol yang rapi dan mode operasi yang lengkap, tetapi justru kelengkapan itu membuat sebagian keluhan terlihat rumit padahal penyebabnya sederhana.

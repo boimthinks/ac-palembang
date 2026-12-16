@@ -13,8 +13,8 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: plaju-seberang-ulu
 author: "Tim AC Palembang"
-pubDate: 2026-12-14
-draft: true
+pubDate: 2026-12-16
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform inspecting a white split AC indoor unit on a smooth painted wall in a neat modern minimalist house in Palembang, front casing open and evaporator visible, cleaning cloth and spray bottle placed on a protective mat below, tidy room with a simple wooden cabinet and light grey walls in soft focus, natural daylight from a curtained window, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Gunung Salju adalah merek yang cukup banyak ditemukan di rumah dan ruko Palembang, terutama pada unit yang dipasang lima sampai sepuluh tahun lalu. Merek ini dikenal dengan harga yang lebih terjangkau dan ketersediaan suku cadang yang cukup mudah di pasar lokal.

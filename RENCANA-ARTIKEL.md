@@ -32,17 +32,25 @@ Rencana tanggal: 12 sampai 17 Desember 2026, satu artikel per hari.
 | 11 | Service AC Palembang 24 Jam, Apa yang Realistis Malam Hari | `service-ac-palembang-24-jam` | service ac palembang 24 jam | service-ac | kalidoni-bukit-sangkal |
 | 12 | Cuci AC Rumah Palembang, Berapa Lama dan Apa yang Dikerjakan | `cuci-ac-rumah-palembang-waktu-kerja` | cuci ac rumah palembang | cuci-ac | alang-alang-lebar |
 
-## Bagian 3 - Cadangan, belum ditulis
+## Bagian 2b - Gelombang 2, draft (`draft: true`)
+
+Ditulis 16 Desember 2026 untuk menggenapkan stok draft menjadi 7. Rencana
+tanggal 18 sampai 21 Desember 2026.
 
 | No | Judul | Slug | Target keyword | Layanan | Area |
 |---:|---|---|---|---|---|
 | 13 | Tukang AC Palembang, Cara Memilih sebelum Bayar Mahal | `tukang-ac-palembang-cara-memilih` | tukang ac palembang | service-ac | ilir-timur |
 | 14 | Jasa Cuci AC Palembang untuk Ruko dan Kantor Banyak Unit | `jasa-cuci-ac-palembang-banyak-unit` | jasa cuci ac palembang | cuci-ac | ilir-barat |
 | 15 | Pasang AC Palembang, Panjang Pipa dan Posisi Unit Outdoor | `pasang-ac-palembang-panjang-pipa` | pasang ac palembang | bongkar-pasang-ac | jakabaring |
+| 19 | AC Bocor Air ke Dalam Rumah, Penyebab dan Cara Mencegahnya | `ac-bocor-air-ke-dalam-rumah` | ac bocor air | service-ac | sukarami-kenten |
+
+## Bagian 3 - Cadangan, belum ditulis
+
+| No | Judul | Slug | Target keyword | Layanan | Area |
+|---:|---|---|---|---|---|
 | 16 | Jasa Pasang AC di Palembang, Berapa Lama Unit Bisa Dipakai | `jasa-pasang-ac-palembang-umur-pakai` | jasa pasang ac di palembang | bongkar-pasang-ac | kemuning-sako |
 | 17 | Bongkar Pasang AC untuk Pindah Rumah, Biaya dan Persiapan | `bongkar-pasang-ac-pindah-rumah` | bongkar pasang ac palembang | bongkar-pasang-ac | ilir-barat |
 | 18 | Kode Error AC dan Arti Singkatnya sebelum Telepon Teknisi | `kode-error-ac-dan-artinya` | kode error ac | service-ac | kalidoni-bukit-sangkal |
-| 19 | AC Bocor Air ke Dalam Rumah, Penyebab dan Cara Mencegahnya | `ac-bocor-air-ke-dalam-rumah` | ac bocor air | service-ac | sukarami-kenten |
 | 20 | AC Berisik dan Bergetar, Tanda Kipas atau Dudukan Bermasalah | `ac-berisik-dan-bergetar` | ac berisik | service-ac | alang-alang-lebar |
 | 21 | Kapasitor AC Rusak, Gejala dan Kenapa Unit Mati Mendadak | `kapasitor-ac-rusak` | kapasitor ac rusak | service-ac | km-5-km-12 |
 | 22 | Freon R32 dan R22, Bedanya dan Cara Tahu Unit Anda Pakai Apa | `freon-r32-dan-r22-bedanya` | freon r32 dan r22 | isi-freon-ac | jakabaring |

@@ -250,12 +250,16 @@ dan tanggal terbit.
 | `jadwal-cuci-ac-rumah-dekat-sungai` | Jadwal Cuci AC Rumah Dekat Sungai dan Tepi Jalan Palembang | 2026-12-08 | cuci-ac | plaju-seberang-ulu | terbit |
 | `service-center-resmi-atau-jasa-panggilan` | Service Center Resmi atau Jasa Panggilan, Pilih yang Mana | 2026-12-07 | service-ac | ilir-barat | terbit |
 | `kesalahan-pasang-ac-bikin-cepat-rusak` | Kesalahan Pasang AC yang Bikin Unit Cepat Rusak dan Bocor | 2026-12-06 | bongkar-pasang-ac | kemuning-sako | terbit |
-| `perawatan-ac-ruko-dan-kantor` | Perawatan AC Ruko dan Kantor agar Tidak Ganggu Jam Usaha | rencana 2026-12-12 | perawatan-ac-bulanan | ilir-timur | draft |
-| `service-ac-daikin-palembang` | Service AC Daikin Palembang, Hal yang Perlu Dicek Dulu | rencana 2026-12-13 | service-ac | sukarami-kenten | draft |
-| `service-ac-gunung-salju-palembang` | Service AC Gunung Salju Palembang, Keluhan dan Solusinya | rencana 2026-12-14 | service-ac | plaju-seberang-ulu | draft |
+| `perawatan-ac-ruko-dan-kantor` | Perawatan AC Ruko dan Kantor agar Tidak Ganggu Jam Usaha | 2026-12-12 | perawatan-ac-bulanan | ilir-timur | terbit |
+| `service-ac-daikin-palembang` | Service AC Daikin Palembang, Hal yang Perlu Dicek Dulu | 2026-12-14 | service-ac | sukarami-kenten | terbit |
+| `service-ac-gunung-salju-palembang` | Service AC Gunung Salju Palembang, Keluhan dan Solusinya | 2026-12-16 | service-ac | plaju-seberang-ulu | terbit |
 | `service-center-sanken-palembang` | Service Center Sanken Palembang dan Pilihan Jasa Panggilan | rencana 2026-12-15 | service-ac | km-5-km-12 | draft |
 | `service-ac-palembang-24-jam` | Service AC Palembang 24 Jam, Apa yang Realistis Malam Hari | rencana 2026-12-16 | service-ac | kalidoni-bukit-sangkal | draft |
 | `cuci-ac-rumah-palembang-waktu-kerja` | Cuci AC Rumah Palembang, Berapa Lama dan Apa yang Dikerjakan | rencana 2026-12-17 | cuci-ac | alang-alang-lebar | draft |
+| `tukang-ac-palembang-cara-memilih` | Tukang AC Palembang, Cara Memilih sebelum Bayar Mahal | rencana 2026-12-18 | service-ac | ilir-timur | draft |
+| `jasa-cuci-ac-palembang-banyak-unit` | Jasa Cuci AC Palembang untuk Ruko dan Kantor Banyak Unit | rencana 2026-12-19 | cuci-ac | ilir-barat | draft |
+| `pasang-ac-palembang-panjang-pipa` | Pasang AC Palembang, Panjang Pipa dan Posisi Unit Outdoor | rencana 2026-12-20 | bongkar-pasang-ac | jakabaring | draft |
+| `ac-bocor-air-ke-dalam-rumah` | AC Bocor Air ke Dalam Rumah, Penyebab dan Cara Mencegahnya | rencana 2026-12-21 | service-ac | sukarami-kenten | draft |
 
 Rencana 30 judul lengkap ada di `RENCANA-ARTIKEL.md` di root project.
 

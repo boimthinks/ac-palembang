@@ -13,8 +13,8 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: km-5-km-12
 author: "Tim AC Palembang"
-pubDate: 2026-12-15
-draft: true
+pubDate: 2026-12-17
+draft: false
 imgPrompt: "Professional architectural photograph of a tidy roadside neighbourhood along the KM 5 to KM 12 corridor in Palembang, a row of well kept modern minimalist houses and clean shophouses with smooth cream and grey painted walls, white split AC outdoor units aligned neatly on the facades behind slim grilles, swept paved shoulder with new curbs, evenly spaced young palms and a clean utility line, clear midday light with controlled contrast, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Kata "service center Sanken Palembang" cukup sering dicari di mesin pencari. Sayangnya, hasil pencarian sering berisi bengkel atau jasa panggilan yang memakai kata itu sebagai judul iklan, bukan bengkel resmi yang ditunjuk merek.

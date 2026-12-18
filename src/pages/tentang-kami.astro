@@ -7,7 +7,6 @@ import { AREAS, SITE } from '../config/site';
 import {
   aboutPageSchema,
   breadcrumbSchema,
-  faqSchema,
 } from '../lib/schema';
 import { areaHref } from '../lib/links';
 
@@ -44,7 +43,6 @@ const schema = [
     { name: 'Beranda', url: SITE.url },
     { name: 'Tentang Kami', url: `${SITE.url}/tentang-kami/` },
   ]),
-  faqSchema(faqs),
 ];
 ---
 

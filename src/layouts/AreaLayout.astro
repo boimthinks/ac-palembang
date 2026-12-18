@@ -10,7 +10,7 @@ import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
 import { areaBySlug, areaHref, serviceBySlug } from '../lib/links';
-import { areaSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+import { areaSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props {
   area: CollectionEntry<'areas'>;
@@ -51,7 +51,6 @@ const schema = [
     { name: 'Area Layanan', url: `${SITE.url}/#area` },
     { name: data.title, url: areaUrl },
   ]),
-  ...(data.faq.length > 0 ? [faqSchema(data.faq)] : []),
 ];
 ---
 

@@ -85,11 +85,16 @@ const schema = [
           yang disimpan di server website.
         </p>
 
-        <form class="contact-form" data-wa-form>
+        <form
+          class="contact-form"
+          data-wa-form
+          toolname="kirimPermintaanTeknisiAC"
+          tooldescription="Kirim permintaan panggilan teknisi AC ke AC Palembang: isi nama, nomor WhatsApp, jenis bangunan, layanan, dan lokasi agar tim menghubungi kembali."
+        >
           <div class="field-row">
             <label class="field">
               <span>Nama</span>
-              <input type="text" name="nama" required autocomplete="name" placeholder="Nama Anda" />
+              <input type="text" name="nama" required autocomplete="name" placeholder="Nama Anda" toolparamdescription="Nama pemanggil yang akan dihubungi teknisi." />
             </label>
             <label class="field">
               <span>Jenis properti</span>
@@ -107,11 +112,12 @@ const schema = [
                 autocomplete="tel"
                 inputmode="tel"
                 placeholder="08xxxxxxxxxx"
+                toolparamdescription="Nomor WhatsApp aktif pemanggil untuk konfirmasi jadwal teknisi."
               />
             </label>
             <label class="field">
               <span>Jenis bangunan</span>
-              <select name="bangunan" required>
+              <select name="bangunan" required toolparamdescription="Jenis tempat yang dipanggil, misalnya rumah tinggal, ruko, kantor, atau kos.">
                 <option value="">Pilih jenis</option>
                 <option>Rumah tinggal</option>
                 <option>Ruko</option>
@@ -125,7 +131,7 @@ const schema = [
           <div class="field-row">
             <label class="field">
               <span>Layanan</span>
-              <select name="layanan" required>
+              <select name="layanan" required toolparamdescription="Layanan AC yang diminta, misalnya cuci AC, service AC, bongkar pasang, isi freon, atau perawatan bulanan.">
                 <option value="">Pilih layanan</option>
                 {SERVICES.map((service) => (
                   <option>{service.title}</option>
@@ -136,7 +142,7 @@ const schema = [
             </label>
             <label class="field">
               <span>Lokasi</span>
-              <input type="text" name="lokasi" required placeholder="Contoh: Kenten, Ilir Timur, Jakabaring" />
+              <input type="text" name="lokasi" required placeholder="Contoh: Kenten, Ilir Timur, Jakabaring" toolparamdescription="Lokasi panggilan di Kota Palembang, misalnya nama kecamatan atau kawasan." />
             </label>
           </div>
 
@@ -147,6 +153,7 @@ const schema = [
               rows="4"
               required
               placeholder="Jelaskan jenis unit, jumlah AC, dan keluhannya."
+              toolparamdescription="Keluhan atau kebutuhan pekerjaan: jenis unit AC, jumlah unit, dan gejala yang dialami."
             ></textarea>
           </label>
 
@@ -188,6 +195,17 @@ const schema = [
     var url =
       'https://wa.me/6285832810145?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener');
+
+    // WebMCP: bila submit dipicu agen, kembalikan hasil terstruktur.
+    // Fallback aman: browser tanpa dukungan mengabaikan cabang ini.
+    if (event.agentInvoked && typeof event.respondWith === 'function') {
+      event.respondWith(
+        Promise.resolve({
+          status: 'ok',
+          pesan: 'Pesan permintaan teknisi sudah disiapkan dan dibuka di WhatsApp.',
+        })
+      );
+    }
   });
 </script>
 

@@ -161,21 +161,6 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-export function faqSchema(faqs: { q: string; a: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  };
-}
-
 export function articleSchema(input: {
   title: string;
   description: string;
@@ -197,7 +182,12 @@ export function articleSchema(input: {
       : `${SITE.url}${input.image}`,
     datePublished: input.datePublished?.toISOString(),
     dateModified: (input.dateModified ?? input.datePublished)?.toISOString(),
-    author: { '@type': 'Organization', name: input.author },
+    author: {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#tim-redaksi`,
+      name: input.author,
+      parentOrganization: { '@id': ORG_ID },
+    },
     publisher: { '@id': ORG_ID },
     mainEntityOfPage: input.url,
     keywords: input.keywords.join(', '),

@@ -13,8 +13,8 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: kalidoni-bukit-sangkal
 author: "Tim AC Palembang"
-pubDate: 2026-12-16
-draft: true
+pubDate: 2026-12-20
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform checking a wall mounted white split AC indoor unit in a small room at night, headlamp casting a focused beam, open tool case with manifold gauges on the floor beside a folded mat, warm room light mixed with the cool beam, tidy modest interior with light grey walls, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Kata "24 jam" muncul di banyak iklan jasa AC di Palembang. Bagi calon pelanggan, itu terdengar melegakan: kapan pun AC bermasalah, ada yang bisa dipanggil. Kenyataannya di lapangan lebih rumit, dan tidak semua yang tertulis di iklan bisa dijalankan.

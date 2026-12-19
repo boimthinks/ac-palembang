@@ -14,6 +14,7 @@ secondaryService: bongkar-pasang-ac
 primaryArea: ilir-barat
 author: "Tim AC Palembang"
 pubDate: 2026-12-07
+updatedDate: 2026-12-19
 draft: false
 imgPrompt: "Professional architectural photograph of a well maintained trading street in Ilir Barat, Palembang, renovated two storey shophouses with crisp white and soft pastel painted masonry walls, clean glass storefronts and new awnings, white split AC outdoor units mounted neatly above the covered walkway, orderly displays under the arcade, clean swept paving and tidy street furniture, clear warm afternoon light with clean geometric shadows, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
@@ -117,6 +118,28 @@ Beberapa situasi nyata yang sering membuat pelanggan bingung menentukan jalur.
 Di [kawasan Ilir Barat](/area/ilir-barat/) yang banyak ruko dan bangunan lama, dua jenis pekerjaan ini sering muncul bersamaan. Unit lama yang butuh perbaikan, dan unit baru yang masih dalam garansi.
 
 Untuk unit lama, jasa panggilan adalah jalur yang masuk akal. Untuk unit baru, tanyakan dulu status garansinya sebelum memanggil siapa pun. Kalau masih berlaku, jalur resmi lebih aman.
+
+## Pertanyaan yang sering muncul
+
+### Apakah semua merek AC punya service center resmi di Palembang
+
+Tidak semua. Sebagian merek menunjuk pihak ketiga, dan sebagian hanya melayani lewat distributor. Daftar resminya tercantum di situs merek, lengkap dengan alamat dan nomor kontak.
+
+### Apakah service center resmi menerima perbaikan di luar masa garansi
+
+Bisa. Klaim garansi hanya dilayani bila kartu garansi dan bukti pembelian tersedia. Untuk unit yang sudah lewat masa garansi, biayanya mengikuti tarif resmi merek.
+
+### Kapan unit AC sebaiknya dibawa ke bengkel resmi
+
+Saat unit masih dalam masa garansi, kerusakannya menyangkut kompresor atau PCB, ada recall dari merek, atau unit baru dipasang tetapi sudah bermasalah. Untuk cuci AC dan perbaikan ringan, jasa panggilan lebih efisien.
+
+### Apakah jasa panggilan yang mengaku service center resmi bisa dipercaya
+
+Perlu dicek dulu. Bila nama dan alamatnya tidak tercantum di daftar service center situs resmi merek, status resminya patut dipertanyakan meskipun pengalaman teknisinya bisa saja baik.
+
+### Apakah biaya servis di service center resmi selalu lebih mahal
+
+Belum tentu. Tarifnya mengikuti ketentuan merek, tetapi ada biaya angkut dan waktu tunggu lebih lama. Jasa panggilan mengikuti rentang pasar lokal dan biasanya datang di hari yang sama atau besok.
 
 ## Kesimpulan
 

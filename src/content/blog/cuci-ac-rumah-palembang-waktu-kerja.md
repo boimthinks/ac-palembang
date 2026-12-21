@@ -13,8 +13,8 @@ primaryService: cuci-ac
 secondaryService: perawatan-ac-bulanan
 primaryArea: alang-alang-lebar
 author: "Tim AC Palembang"
-pubDate: 2026-12-17
-draft: true
+pubDate: 2026-12-21
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform washing a white split AC indoor unit in a neat modern minimalist bedroom in Palembang, front casing removed and evaporator exposed, wash bag clipped under the unit with a hose running to a portable pump, a clean folded cloth and filter set aside on a protective mat, made bed with plain white linen and a single bedside lamp, soft daylight through a linen curtain, professionally photographed for a commercial property brochure, full-frame camera with a 35mm tilt-shift lens, f/8, tripod steady, even exposure, clean uncluttered composition, straight verticals, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 Pelanggan yang baru pertama kali memakai jasa cuci AC di Palembang sering bertanya dua hal: berapa lama pekerjaannya, dan apa saja yang sebenarnya dikerjakan teknisi selama di rumah.

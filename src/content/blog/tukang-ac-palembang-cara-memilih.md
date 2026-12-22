@@ -13,8 +13,8 @@ primaryService: service-ac
 secondaryService: cuci-ac
 primaryArea: ilir-timur
 author: "Tim AC Palembang"
-pubDate: 2026-12-18
-draft: true
+pubDate: 2026-12-23
+draft: false
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform kneeling beside a split air conditioner outdoor unit on a narrow residential wall in Palembang, holding a manifold gauge in one hand while checking the service valve, an open tool bag with vacuum pump and spanners on the ground nearby, weathered concrete wall with faded paint, small plants in recycled pots, soft morning light filtered through a neighbouring roof, professionally photographed for a commercial property brochure, full-frame camera with a 35mm lens, f/5.6, natural handheld framing, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 

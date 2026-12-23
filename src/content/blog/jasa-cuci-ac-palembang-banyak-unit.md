@@ -13,8 +13,8 @@ primaryService: cuci-ac
 secondaryService: perawatan-ac-bulanan
 primaryArea: ilir-barat
 author: "Tim AC Palembang"
-pubDate: 2026-12-23
-draft: false
+pubDate: 2026-12-19
+draft: true
 imgPrompt: "Professional editorial photograph of an Indonesian air conditioning technician in a clean dark teal uniform washing a wall mounted split AC indoor unit with a pressurised cleaning cloth and catchment bag in a narrow second floor shop room in Palembang, rows of packaged goods on metal shelves behind him, a second identical AC unit on the opposite wall waiting to be cleaned, protective plastic sheeting on the floor, warm afternoon light through an open window, professionally photographed for a commercial property brochure, full-frame camera with a 35mm lens, f/5.6, natural handheld framing, crisp fine detail, true-to-life color grading with cool clean whites, soft directional tropical daylight, high dynamic range without blown highlights, no text, no watermark, no logo"
 ---
 
